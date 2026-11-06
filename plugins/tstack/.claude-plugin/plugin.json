@@ -1,0 +1,10 @@
+{
+  "name": "tstack",
+  "description": "Theo Browne's tstack skills, mirrored from github.com/t3dotgg/tstack and kept in sync automatically.",
+  "author": {
+    "name": "Theo Browne"
+  },
+  "homepage": "https://github.com/t3dotgg/tstack",
+  "repository": "https://github.com/t3dotgg/tstack",
+  "license": "MIT"
+}

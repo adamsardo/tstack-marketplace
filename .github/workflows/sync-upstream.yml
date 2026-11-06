@@ -1,0 +1,42 @@
+name: Sync from t3dotgg/tstack
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch upstream
+        run: git clone --depth 1 https://github.com/t3dotgg/tstack.git /tmp/upstream
+
+      - name: Mirror skills
+        run: |
+          test -d /tmp/upstream/skills || { echo "upstream has no skills/ dir, refusing to wipe"; exit 1; }
+          rsync -a --delete /tmp/upstream/skills/ plugins/tstack/skills/
+          cp /tmp/upstream/LICENSE plugins/tstack/LICENSE
+          git -C /tmp/upstream rev-parse HEAD > plugins/tstack/UPSTREAM_COMMIT
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+            echo "Already up to date."
+            exit 0
+          fi
+          SHA=$(cut -c1-7 plugins/tstack/UPSTREAM_COMMIT)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "sync: t3dotgg/tstack@${SHA}"
+          git push

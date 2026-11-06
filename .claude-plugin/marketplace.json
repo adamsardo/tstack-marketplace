@@ -1,0 +1,21 @@
+{
+  "name": "tstack-marketplace",
+  "owner": {
+    "name": "Adam Sardo"
+  },
+  "metadata": {
+    "description": "Auto-synced mirror of Theo Browne's tstack skills (github.com/t3dotgg/tstack)."
+  },
+  "plugins": [
+    {
+      "name": "tstack",
+      "source": "./plugins/tstack",
+      "description": "Theo's tstack skills: council, full-send, full-stop, takeover, modernize, babysit-pr, file-pr, leaving-pr-comments, sol-loop. Synced from upstream every 6 hours.",
+      "author": {
+        "name": "Theo Browne"
+      },
+      "homepage": "https://github.com/t3dotgg/tstack",
+      "license": "MIT"
+    }
+  ]
+}
