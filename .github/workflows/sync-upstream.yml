@@ -35,8 +35,13 @@ jobs:
             exit 0
           fi
           SHA=$(cut -c1-7 plugins/tstack/UPSTREAM_COMMIT)
+          # Claude only pulls a plugin update when its version changes, so bump it on every sync.
+          VERSION="1.1.${GITHUB_RUN_NUMBER}"
+          for f in plugins/tstack/.claude-plugin/plugin.json .claude-plugin/marketplace.json; do
+            jq --arg v "$VERSION" 'if has("plugins") then .plugins[0].version = $v else .version = $v end' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "sync: t3dotgg/tstack@${SHA}"
+          git commit -m "sync: t3dotgg/tstack@${SHA} (v${VERSION})"
           git push
